@@ -1,0 +1,187 @@
+{
+  "settings": {
+    "patch_size": 512,
+    "edge_policy": "top-left grid; retain only complete 512x512 windows; no padding",
+    "rgb_band_order": [
+      "B4",
+      "B3",
+      "B2"
+    ],
+    "output_dtype": "uint8",
+    "stretch": {
+      "method": "fixed_linear_clip",
+      "dn_min": 0,
+      "dn_max": 3000
+    },
+    "seed": 42,
+    "source_split": "approximately 70/15/15 within each region",
+    "target_split": "User-requested whole-scene target_test assignment on 2026-09-18; previously deleted single-class patches remain excluded",
+    "label_values": {
+      "0": "sea",
+      "1": "land",
+      "255": "uncertain_or_ignore"
+    }
+  },
+  "scene_counts": {
+    "source_test": 11,
+    "source_train": 46,
+    "source_val": 9,
+    "target_test": 9,
+    "target_train": 33,
+    "target_val": 10
+  },
+  "scene_count_note": "Counts reflect remaining patches after removal of single-class patches and the 2026-09-18 whole-scene Target reassignment.",
+  "patch_counts": {
+    "source_test": 661,
+    "source_train": 2836,
+    "source_val": 490,
+    "target_test": 489,
+    "target_train": 2009,
+    "target_val": 562
+  },
+  "label_pixel_counts": {
+    "source_test": {
+      "0": 92037615,
+      "1": 81239569,
+      "255": 0
+    },
+    "source_train": {
+      "0": 383417968,
+      "1": 360022416,
+      "255": 0
+    },
+    "source_val": {
+      "0": 72760963,
+      "1": 55689597,
+      "255": 0
+    },
+    "target_test": {
+      "0": 47049640,
+      "1": 75804000,
+      "255": 5334776
+    },
+    "target_val": {
+      "0": 24303607,
+      "1": 59865262,
+      "255": 63156059
+    }
+  },
+  "input_preservation": {
+    "source_and_target_file_count": 402,
+    "size_and_mtime_unchanged_during_build": true
+  },
+  "initially_observed_but_not_in_final_input": [
+    "target/R02_target/R02_target_heavy_003.tif",
+    "target/R02_target/R02_target_heavy_004.tif",
+    "target/R02_target_label/R02_target_heavy_label_003.tif",
+    "target/R02_target_label/R02_target_heavy_label_004.tif"
+  ],
+  "documented_name_resolutions": {
+    "R01_medium_002.tif": "R01_target_thin_002.tif"
+  },
+  "target_patch_counts_by_cloud_class": {
+    "target_train": {
+      "thin": 1507,
+      "medium": 440,
+      "heavy": 62,
+      "total": 2009,
+      "by_region": {
+        "R01": {
+          "thin": 104,
+          "medium": 64,
+          "heavy": 0,
+          "total": 168
+        },
+        "R02": {
+          "thin": 827,
+          "medium": 248,
+          "heavy": 62,
+          "total": 1137
+        },
+        "R03": {
+          "thin": 576,
+          "medium": 128,
+          "heavy": 0,
+          "total": 704
+        }
+      }
+    },
+    "target_val": {
+      "thin": 345,
+      "medium": 217,
+      "heavy": 0,
+      "total": 562,
+      "by_region": {
+        "R01": {
+          "thin": 0,
+          "medium": 64,
+          "heavy": 0,
+          "total": 64
+        },
+        "R02": {
+          "thin": 128,
+          "medium": 0,
+          "heavy": 0,
+          "total": 128
+        },
+        "R03": {
+          "thin": 217,
+          "medium": 153,
+          "heavy": 0,
+          "total": 370
+        }
+      }
+    },
+    "target_test": {
+      "thin": 64,
+      "medium": 214,
+      "heavy": 211,
+      "total": 489,
+      "by_region": {
+        "R01": {
+          "thin": 64,
+          "medium": 40,
+          "heavy": 19,
+          "total": 123
+        },
+        "R02": {
+          "thin": 0,
+          "medium": 110,
+          "heavy": 64,
+          "total": 174
+        },
+        "R03": {
+          "thin": 0,
+          "medium": 64,
+          "heavy": 128,
+          "total": 192
+        }
+      }
+    }
+  },
+  "geospatial_disjoint_partition": {
+    "status": "not_revalidated_after_user-requested whole-scene reassignment",
+    "target_test_scenes": {
+      "R01": [
+        "R01_target_heavy_001.tif",
+        "R01_target_medium_002.tif",
+        "R01_target_thin_001.tif"
+      ],
+      "R02": [
+        "R02_target_heavy_001.tif",
+        "R02_target_medium_003.tif",
+        "R02_target_medium_006.tif"
+      ],
+      "R03": [
+        "R03_target_heavy_001.tif",
+        "R03_target_heavy_002.tif",
+        "R03_target_medium_003.tif"
+      ]
+    },
+    "specified_scenes_absent_from_target_train": true
+  },
+  "r05_heavy_name_normalization": {
+    "input_change_detected": "old 002 became current 001; old 004 became current 002",
+    "processed_names_synchronized": true
+  }
+}
